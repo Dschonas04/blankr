@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Sicherheit: Wird SSO abgeschaltet, gilt keine bestehende SSO-Sitzung mehr.
 ## 1.1.1: 2026-11-28
 
 ### Behoben
