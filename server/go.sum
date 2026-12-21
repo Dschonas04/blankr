@@ -1,3 +1,5 @@
+github.com/Dschonas04/baukasten v0.3.1 h1:DgmofAeDu9HXE8Uty+h0zu7OYUXbf9y2hq6cAPWS0fA=
+github.com/Dschonas04/baukasten v0.3.1/go.mod h1:pjVLdjtyrjZSLmiDqUsH4Iu6ObwIw7sMh4LXGUVW2Tg=
 github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4 h1:PYKzliEgITjLJoJqbV90S0YRaG8LNAsICH6fp6MApC0=
 github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4/go.mod h1:r4w70xmWCQKmi1ONH4KIaBptdivuRPyosB9RmPlGEwA=
 golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
