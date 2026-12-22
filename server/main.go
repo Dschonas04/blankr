@@ -19,6 +19,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/Dschonas04/baukasten/sso"
 	"github.com/gorilla/websocket"
 )
 
@@ -86,7 +87,7 @@ type server struct {
 	apiBremse     *Bremse
 	anmeldeBremse *Bremse
 	upgrader      websocket.Upgrader
-	sso           *SSO
+	sso           *sso.SSO
 }
 
 func neuerServer(cfg config) (*server, error) {
@@ -111,7 +112,7 @@ func neuerServer(cfg config) (*server, error) {
 	}
 	// SSO richtet ein Administrator unter „Konto → Anmeldung (SSO)“ ein;
 	// BLANKR_SSO_AUS=1 schaltet es im Notfall ab.
-	s.sso = NeuesSSO("Blankr", filepath.Join(cfg.daten, "sso.json"), "BLANKR_SSO_AUS")
+	s.sso = sso.NeuesSSO("Blankr", filepath.Join(cfg.daten, "sso.json"), "BLANKR_SSO_AUS")
 	s.sso.Sperre = false
 	s.sso.Anmelden = s.ssoAnmelden
 	s.upgrader = websocket.Upgrader{

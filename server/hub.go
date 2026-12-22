@@ -98,12 +98,6 @@ func (h *Hub) onlineCount(id string) int {
 	return len(b.clients)
 }
 
-// busy meldet, ob gerade jemand auf dem Board arbeitet -- ein Board mit
-// aktiven Verbindungen wird nicht geloescht.
-func (h *Hub) busy(id string) bool {
-	return h.onlineCount(id) > 0
-}
-
 // flushAll schreibt alle geladenen Boards sofort, etwa vor einer Sicherung.
 func (h *Hub) flushAll() {
 	h.mu.Lock()

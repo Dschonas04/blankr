@@ -9,6 +9,8 @@ import (
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/Dschonas04/baukasten/sso"
 )
 
 const sitzungsCookie = "blankr_sitzung"
@@ -403,7 +405,7 @@ func (s *server) adminKonto(w http.ResponseWriter, r *http.Request, k *Konto) {
 // Anbieter als bestätigt meldet: sonst könnte sich jemand eine fremde Adresse
 // ins Profil schreiben und so in deren Konto gelangen. Gibt es noch kein Konto,
 // wird eines angelegt, sofern Registrierung oder Freigabeliste das erlauben.
-func (s *server) ssoAnmelden(w http.ResponseWriter, r *http.Request, n SSONutzer) error {
+func (s *server) ssoAnmelden(w http.ResponseWriter, r *http.Request, n sso.SSONutzer) error {
 	if n.Email == "" || !n.EmailBestaetigt {
 		return errors.New("Der Anbieter meldet keine bestätigte E-Mail-Adresse.")
 	}
