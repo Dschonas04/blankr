@@ -6,20 +6,21 @@
    Töne wie basis.css im Baukasten, damit Blankr zu den übrigen Apps passt.
    ── */
 :root, [data-theme="light"] {
-  --bg:          #e9eef4;
+  --bg:          #f2f2f2;
   --canvas:      #ffffff;
   --surface:     #ffffff;
   --surface-a:   rgba(255,255,255,0.96);
-  --border:      #c9d3dd;
-  --hover:       #e9eef4;
-  --active-bg:   rgba(35,131,226,0.12);
-  --active-bd:   #1b6ec2;
-  --accent:      #1b6ec2;
-  --accent-soft: rgba(35,131,226,0.12);
+  --border:      #dcdcdc;
+  --hover:       #eee;
+  --active-bg:   rgba(0,0,0,0.09);
+  --active-bd:   #000;
+  --accent:      #000;
+  --accent-text: #fff;
+  --accent-soft: rgba(0,0,0,0.09);
   --danger:      #b3261e;
-  --text:        #17222e;
-  --text2:       #566574;
-  --text3:       #7a8896;
+  --text:        #0a0a0a;
+  --text2:       #5e5e5e;
+  --text3:       #757575;
   /* Ein Rahmen statt einer Wolke. Die Leisten schweben ueber der Flaeche, das
      zeigt eine Kante deutlicher als ein weicher Schlagschatten -- und im
      dunklen Ton faellt ein Schatten ohnehin nicht auf. */
@@ -33,20 +34,21 @@
 }
 
 [data-theme="dark"] {
-  --bg:          #1b2632;
-  --canvas:      #1f2b38;
-  --surface:     #1f2b38;
-  --surface-a:   rgba(42,42,40,0.96);
-  --border:      #3d4e60;
-  --hover:       #2d3b4a;
-  --active-bg:   rgba(35,131,226,0.20);
-  --active-bd:   #6db1ee;
-  --accent:      #6db1ee;
-  --accent-soft: rgba(35,131,226,0.18);
+  --bg:          #0d0d0d;
+  --canvas:      #171717;
+  --surface:     #1a1a1a;
+  --surface-a:   rgba(26,26,26,0.96);
+  --border:      #363636;
+  --hover:       #2b2b2b;
+  --active-bg:   rgba(255,255,255,0.14);
+  --active-bd:   #fff;
+  --accent:      #fff;
+  --accent-text: #000;
+  --accent-soft: rgba(255,255,255,0.14);
   --danger:      #ff9d95;
-  --text:        #e2e9f0;
-  --text2:       #9dacbb;
-  --text3:       #76879a;
+  --text:        #f2f2f2;
+  --text2:       #a8a8a8;
+  --text3:       #8a8a8a;
   --shadow-sm:   0 1px 2px rgba(0,0,0,0.4);
   --shadow-md:   0 2px 8px rgba(0,0,0,0.45);
   --shadow-lg:   0 8px 24px rgba(0,0,0,0.55);
@@ -306,7 +308,7 @@ html, body {
   display: inline-flex; align-items: center; justify-content: center;
   width: 26px; height: 26px; padding: 0; cursor: pointer;
   border: 1px solid var(--accent); border-radius: var(--radius);
-  background: var(--accent); color: #fff;
+  background: var(--accent); color: var(--accent-text);
 }
 .collab-name-ok svg {
   width: 14px; height: 14px;
@@ -469,7 +471,7 @@ html, body {
 .panel-add svg {
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
 }
-.panel-add:hover { background: var(--accent); color: #fff; }
+.panel-add:hover { background: var(--accent); color: var(--accent-text); }
 
 .layer-list { list-style: none; padding: 6px; max-height: 300px; overflow-y: auto; }
 .layer-item {
@@ -651,7 +653,7 @@ html, body {
 }
 
 .share-btn {
-  border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text);
   padding: 5px 12px; border-radius: var(--radius);
   cursor: pointer; font-size: 12px; font-weight: 500;
   font-family: inherit; transition: filter .15s;
@@ -842,7 +844,7 @@ body.fullscreen:hover .ui-actions {
 }
 .chat-msg.own .chat-text {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-text);
 }
 .chat-input {
   display: flex; gap: 6px;
@@ -858,7 +860,7 @@ body.fullscreen:hover .ui-actions {
 .chat-input input:focus { border-color: var(--accent); }
 .chat-input input:disabled { opacity: .5; }
 .chat-input button {
-  background: var(--accent); color: #fff;
+  background: var(--accent); color: var(--accent-text);
   border: none; border-radius: 2px;
   padding: 6px 10px; cursor: pointer;
   font-size: 14px;
@@ -955,7 +957,7 @@ body.fullscreen:hover .ui-actions {
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-text);
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -1173,7 +1175,7 @@ body.fullscreen:hover .ui-actions {
 .anmeldung-fehler { color: var(--danger); font-size: 14px; }
 .knopf-primaer {
   padding: 9px 14px; border: 0; border-radius: var(--radius-sm); background: var(--accent);
-  color: #fff; font: inherit; font-weight: 500; cursor: pointer;
+  color: var(--accent-text); font: inherit; font-weight: 500; cursor: pointer;
 }
 .knopf-primaer:disabled { opacity: .5; cursor: default; }
 .knopf-sso {
@@ -1238,7 +1240,7 @@ body.fullscreen .fuss-links:not(.fest) { display: none; }
 .konto-abschnitt code { font-size: 12px; }
 .konto-neu { display: flex; flex-direction: column; gap: 8px; }
 .konto-neu-felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-.konto-neu .knopf-primaer { border: 0; color: #fff; background: var(--accent); }
+.konto-neu .knopf-primaer { border: 0; color: var(--accent-text); background: var(--accent); }
 .konto-liste { list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .konto-liste li {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px;
@@ -1319,17 +1321,17 @@ body.nur-lesen .a-btn[title="Alles löschen"] { display: none; }
 }
 
 /* Anmeldung im Look von Nexora: graue Fläche, schlichte Karte, Systemschrift,
-   blauer Knopf -- gleich wie die Homelab-Anmeldung (Keycloak) und Foodr/Costr/Captr. */
+   schwarzer Knopf. */
 .anmeldung {
-  --nx-flaeche: #fff; --nx-grund: #e9eef4; --nx-text: #17222e; --nx-muted: #566574;
-  --nx-border: #c9d3dd; --nx-hover: #e9eef4; --nx-accent: #1b6ec2; --nx-fehler-bg: #fdeceb; --nx-fehler-text: #b3261e;
+  --nx-flaeche: #fff; --nx-grund: #f2f2f2; --nx-text: #0a0a0a; --nx-muted: #5e5e5e;
+  --nx-border: #dcdcdc; --nx-hover: #eee; --nx-accent: #000; --nx-accent-text: #fff; --nx-fehler-bg: #fdeceb; --nx-fehler-text: #b3261e;
   background: var(--nx-grund); color: var(--nx-text);
   font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   .anmeldung {
-    --nx-flaeche: #1f2b38; --nx-grund: #141d27; --nx-text: #e2e9f0; --nx-muted: #9dacbb;
-    --nx-border: #3d4e60; --nx-hover: #2d3b4a; --nx-accent: #2f80d1; --nx-fehler-bg: rgba(207, 34, 46, .16); --nx-fehler-text: #ff9d95;
+    --nx-flaeche: #1a1a1a; --nx-grund: #0d0d0d; --nx-text: #f2f2f2; --nx-muted: #a8a8a8;
+    --nx-border: #363636; --nx-hover: #2b2b2b; --nx-accent: #fff; --nx-accent-text: #000; --nx-fehler-bg: rgba(207, 34, 46, .16); --nx-fehler-text: #ff9d95;
   }
 }
 .anmeldung .anmeldung-karte {
@@ -1347,7 +1349,7 @@ body.nur-lesen .a-btn[title="Alles löschen"] { display: none; }
 .anmeldung .anmeldung-fehler { background: var(--nx-fehler-bg); color: var(--nx-fehler-text); border-radius: 2px; padding: 8px 11px; font-size: 13px; margin: 0; }
 .anmeldung .knopf-primaer {
   display: block; width: 100%; padding: 9px; margin-top: 6px; border: 1px solid var(--nx-accent); border-radius: 2px;
-  background: var(--nx-accent); color: #fff; font-size: 14px; font-weight: 500; text-align: center; text-decoration: none;
+  background: var(--nx-accent); color: var(--nx-accent-text); font-size: 14px; font-weight: 500; text-align: center; text-decoration: none;
 }
 .anmeldung .knopf-primaer:hover:not(:disabled) { filter: brightness(.92); background: var(--nx-accent); }
 .anmeldung .knopf-sso { margin-top: 0; }

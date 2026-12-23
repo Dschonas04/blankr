@@ -143,13 +143,7 @@ export default function App() {
       <div className="ui-oben-links">
         <div className="ui-brand">
           <svg className="brand-logo" viewBox="0 0 28 28" width="28" height="28">
-            <rect x="3" y="3" width="22" height="22" rx="6" fill="none" stroke="url(#bgrad)" strokeWidth="2.5" />
-            <defs>
-              <linearGradient id="bgrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#2383e2" />
-                <stop offset="100%" stopColor="#2383e2" />
-              </linearGradient>
-            </defs>
+            <rect x="3" y="3" width="22" height="22" rx="6" fill="none" stroke="currentColor" strokeWidth="2.5" />
           </svg>
           <span className="brand-text">Blankr</span>
           {nurLesen && <span className="nur-lesen-marke">Nur ansehen</span>}
