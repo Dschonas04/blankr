@@ -3,52 +3,52 @@
    ════════════════════════════════════════════ */
 
 /* ── Tokens ──
-   Töne wie basis.css im Baukasten, damit Blankr zu den übrigen Apps passt.
+   Töne wie in Nexora und basis.css im Baukasten, damit Blankr zu den übrigen Apps passt.
    ── */
 :root, [data-theme="light"] {
-  --bg:          #f2f2f2;
+  --bg:          #f7f7f6;
   --canvas:      #ffffff;
   --surface:     #ffffff;
   --surface-a:   rgba(255,255,255,0.96);
-  --border:      #dcdcdc;
-  --hover:       #eee;
+  --border:      #e2e2df;
+  --hover:       #e7e7e4;
   --active-bg:   rgba(0,0,0,0.09);
-  --active-bd:   #000;
-  --accent:      #000;
+  --active-bd:   #191918;
+  --accent:      #191918;
   --accent-text: #fff;
   --accent-soft: rgba(0,0,0,0.09);
-  --danger:      #b3261e;
-  --text:        #0a0a0a;
-  --text2:       #5e5e5e;
-  --text3:       #757575;
+  --danger:      #c0392b;
+  --text:        #37352f;
+  --text2:       #86847f;
+  --text3:       #a8a6a1;
   /* Ein Rahmen statt einer Wolke. Die Leisten schweben ueber der Flaeche, das
      zeigt eine Kante deutlicher als ein weicher Schlagschatten -- und im
      dunklen Ton faellt ein Schatten ohnehin nicht auf. */
   --shadow-sm:   0 1px 2px rgba(0,0,0,0.04);
   --shadow-md:   0 2px 8px rgba(0,0,0,0.06);
   --shadow-lg:   0 8px 24px rgba(0,0,0,0.12);
-  --radius:      2px;
-  --radius-sm:   2px;
+  --radius:      6px;
+  --radius-sm:   4px;
   --dot:         rgba(0,0,0,0.10);
   --grid:        rgba(0,0,0,0.06);
 }
 
 [data-theme="dark"] {
-  --bg:          #0d0d0d;
-  --canvas:      #171717;
-  --surface:     #1a1a1a;
-  --surface-a:   rgba(26,26,26,0.96);
-  --border:      #363636;
-  --hover:       #2b2b2b;
+  --bg:          #1f1f1e;
+  --canvas:      #2a2a28;
+  --surface:     #2a2a28;
+  --surface-a:   rgba(42,42,40,0.96);
+  --border:      #3a3a37;
+  --hover:       #333330;
   --active-bg:   rgba(255,255,255,0.14);
-  --active-bd:   #fff;
-  --accent:      #fff;
-  --accent-text: #000;
+  --active-bd:   #e6e5e2;
+  --accent:      #e6e5e2;
+  --accent-text: #1f1f1e;
   --accent-soft: rgba(255,255,255,0.14);
-  --danger:      #ff9d95;
-  --text:        #f2f2f2;
-  --text2:       #a8a8a8;
-  --text3:       #8a8a8a;
+  --danger:      #f28b82;
+  --text:        #e6e5e2;
+  --text2:       #9a9892;
+  --text3:       #6f6d68;
   --shadow-sm:   0 1px 2px rgba(0,0,0,0.4);
   --shadow-md:   0 2px 8px rgba(0,0,0,0.45);
   --shadow-lg:   0 8px 24px rgba(0,0,0,0.55);
@@ -60,7 +60,7 @@
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 html, body {
   width:100%; height:100%; overflow:hidden;
-  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -158,7 +158,7 @@ html, body {
   position: absolute; left: calc(100% + 10px); top: 50%;
   transform: translateY(-50%) translateX(-2px);
   white-space: nowrap;
-  padding: 5px 10px; border-radius: 2px;
+  padding: 5px 10px; border-radius: 6px;
   background: var(--text); color: var(--canvas);
   font-size: 11px; font-weight: 500; letter-spacing: -.01em;
   opacity: 0; pointer-events: none;
@@ -192,7 +192,7 @@ html, body {
 .color-row { display: flex; align-items: center; gap: 5px; }
 .swatch {
   width: 22px; height: 22px;
-  border-radius: 2px;
+  border-radius: 50%;
   border: 2px solid transparent;
   background: var(--c);
   cursor: pointer; transition: all .15s ease;
@@ -212,7 +212,7 @@ html, body {
 .custom-color {
   width: 24px; height: 24px; position: relative; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 2px; border: 2px dashed var(--text3); transition: .15s;
+  border-radius: 50%; border: 2px dashed var(--text3); transition: .15s;
 }
 .custom-color:hover { border-color: var(--text2); }
 .custom-color input {
@@ -225,17 +225,17 @@ html, body {
 }
 
 .prop-dot {
-  display: block; border-radius: 2px;
+  display: block; border-radius: 50%;
   background: var(--text); transition: .15s; flex-shrink: 0;
 }
 .prop-slider {
   -webkit-appearance: none; appearance: none;
-  width: 72px; height: 4px; border-radius: 2px;
+  width: 72px; height: 4px; border-radius: 4px;
   background: var(--border); outline: none; cursor: pointer;
 }
 .prop-slider::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
-  width: 16px; height: 16px; border-radius: 2px;
+  width: 16px; height: 16px; border-radius: 50%;
   background: var(--accent); border: 2.5px solid var(--surface);
   box-shadow: var(--shadow-sm); cursor: pointer; transition: transform .1s;
 }
@@ -376,7 +376,7 @@ html, body {
 .z-btn, .z-label {
   height: 32px;
   display: flex; align-items: center; justify-content: center;
-  border: none; border-radius: 2px;
+  border: none; border-radius: 6px;
   background: transparent; color: var(--text2);
   cursor: pointer; transition: .15s; font-family: inherit;
 }
@@ -416,7 +416,7 @@ html, body {
 .bg-opt:hover { background: var(--hover); }
 .bg-opt.active { border-color: var(--accent); background: var(--active-bg); color: var(--text); }
 .bg-thumb {
-  width: 48px; height: 36px; border-radius: 2px;
+  width: 48px; height: 36px; border-radius: 5px;
   border: 1px solid var(--border); background: var(--canvas);
 }
 .bg-dots {
@@ -464,7 +464,7 @@ html, body {
 .panel-add {
   width: 28px; height: 28px;
   display: flex; align-items: center; justify-content: center;
-  border: none; border-radius: 2px;
+  border: none; border-radius: 6px;
   background: var(--hover); color: var(--text2);
   cursor: pointer; transition: .15s;
 }
@@ -485,7 +485,7 @@ html, body {
 .layer-item .l-vis {
   width: 20px; height: 20px; border: none;
   background: transparent; cursor: pointer;
-  font-size: 14px; border-radius: 2px;
+  font-size: 14px; border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
   color: var(--text2); flex-shrink: 0;
 }
@@ -496,17 +496,17 @@ html, body {
 .layer-item .l-opacity {
   width: 44px; height: 3px;
   -webkit-appearance: none; appearance: none;
-  border-radius: 2px; background: var(--border); cursor: pointer;
+  border-radius: 3px; background: var(--border); cursor: pointer;
 }
 .layer-item .l-opacity::-webkit-slider-thumb {
   -webkit-appearance: none; width: 10px; height: 10px;
-  border-radius: 2px; background: var(--accent);
+  border-radius: 50%; background: var(--accent);
   border: 1.5px solid var(--surface);
 }
 .layer-item .l-del {
   width: 20px; height: 20px; border: none;
   background: transparent; color: var(--text3);
-  cursor: pointer; border-radius: 2px; font-size: 12px;
+  cursor: pointer; border-radius: 4px; font-size: 12px;
   display: flex; align-items: center; justify-content: center;
 }
 .layer-item .l-del:hover { background: rgba(239,68,68,.1); color: var(--danger); }
@@ -521,7 +521,7 @@ html, body {
 .sticky {
   position: absolute;
   width: 200px; min-height: 140px;
-  border-radius: 2px;
+  border-radius: 6px;
   box-shadow: 0 2px 12px rgba(0,0,0,0.1);
   display: flex; flex-direction: column;
   pointer-events: auto; transform-origin: top left;
@@ -537,14 +537,14 @@ html, body {
 .sticky-header:active { cursor: grabbing; }
 .sticky-colors { display: flex; gap: 4px; }
 .sticky-color {
-  width: 14px; height: 14px; border-radius: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
   border: 1.5px solid rgba(0,0,0,0.12); cursor: pointer; transition: .15s;
 }
 .sticky-color:hover { transform: scale(1.2); }
 .sticky-close {
   width: 20px; height: 20px; border: none;
   background: transparent; cursor: pointer;
-  font-size: 14px; color: rgba(0,0,0,0.3); border-radius: 2px;
+  font-size: 14px; color: rgba(0,0,0,0.3); border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
 }
 .sticky-close:hover { background: rgba(0,0,0,0.08); color: #ef4444; }
@@ -584,7 +584,7 @@ html, body {
 }
 .tft-select {
   font-size: 12px; font-family: inherit;
-  padding: 2px 4px; border-radius: 2px;
+  padding: 2px 4px; border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--surface); color: var(--text);
   cursor: pointer; outline: none;
@@ -593,7 +593,7 @@ html, body {
 .tft-btn {
   width: 26px; height: 26px;
   display: flex; align-items: center; justify-content: center;
-  border: none; border-radius: 2px;
+  border: none; border-radius: 4px;
   background: transparent; color: var(--text2);
   font-size: 13px; font-weight: 700;
   cursor: pointer; transition: .12s;
@@ -631,7 +631,7 @@ html, body {
 /* Kreise mit Anfangsbuchstaben statt farbloser Punkte. Zwoelf Pixel Farbe
    sagen nur "es sind mehrere"; mit dem Buchstaben erkennt man, wer. */
 .collab-dot {
-  width: 22px; height: 22px; border-radius: 2px;
+  width: 22px; height: 22px; border-radius: 50%;
   border: 2px solid var(--surface); margin-left: -6px;
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 10px; font-weight: 600; color: #fff;
@@ -676,7 +676,7 @@ html, body {
   transform: rotate(-30deg);
 }
 .remote-cursor-label {
-  padding: 2px 7px; border-radius: 2px;
+  padding: 2px 7px; border-radius: 4px;
   background: var(--cursor-color, #ef4444);
   color: #fff; font-size: 10px; font-weight: 600;
   white-space: nowrap; margin-top: -2px; margin-left: 8px;
@@ -838,7 +838,7 @@ body.fullscreen:hover .ui-actions {
   font-size: 13px; color: var(--text);
   display: inline-block;
   background: var(--hover);
-  border-radius: 2px;
+  border-radius: 8px;
   padding: 4px 10px;
   max-width: 90%; word-break: break-word;
 }
@@ -853,7 +853,7 @@ body.fullscreen:hover .ui-actions {
 }
 .chat-input input {
   flex: 1; border: 1px solid var(--border);
-  border-radius: 2px; padding: 6px 10px;
+  border-radius: 6px; padding: 6px 10px;
   background: var(--surface); color: var(--text);
   font-size: 13px; outline: none;
 }
@@ -861,7 +861,7 @@ body.fullscreen:hover .ui-actions {
 .chat-input input:disabled { opacity: .5; }
 .chat-input button {
   background: var(--accent); color: var(--accent-text);
-  border: none; border-radius: 2px;
+  border: none; border-radius: 6px;
   padding: 6px 10px; cursor: pointer;
   font-size: 14px;
 }
@@ -1203,12 +1203,12 @@ body.fullscreen .fuss-links:not(.fest) { display: none; }
 .rechts-editor { width: 100%; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.5; }
 
 .konto-knopf {
-  width: 28px; height: 28px; margin-left: 8px; border-radius: 2px; border: 1px solid var(--border);
+  width: 28px; height: 28px; margin-left: 8px; border-radius: 50%; border: 1px solid var(--border);
   background: var(--accent-soft); color: var(--accent); font: inherit; font-weight: 600; font-size: 13px; cursor: pointer;
 }
 .konto-knopf:hover { background: var(--active-bg); border-color: var(--accent); }
 .nur-lesen-marke {
-  margin-left: 8px; padding: 2px 8px; border-radius: 2px; font-size: 11px; font-weight: 600;
+  margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
   background: var(--accent-soft); color: var(--accent);
 }
 
@@ -1323,32 +1323,32 @@ body.nur-lesen .a-btn[title="Alles löschen"] { display: none; }
 /* Anmeldung im Look von Nexora: graue Fläche, schlichte Karte, Systemschrift,
    schwarzer Knopf. */
 .anmeldung {
-  --nx-flaeche: #fff; --nx-grund: #f2f2f2; --nx-text: #0a0a0a; --nx-muted: #5e5e5e;
-  --nx-border: #dcdcdc; --nx-hover: #eee; --nx-accent: #000; --nx-accent-text: #fff; --nx-fehler-bg: #fdeceb; --nx-fehler-text: #b3261e;
+  --nx-flaeche: #fff; --nx-grund: #efefed; --nx-text: #37352f; --nx-muted: #86847f;
+  --nx-border: #e2e2df; --nx-hover: #e7e7e4; --nx-accent: #191918; --nx-accent-text: #fff; --nx-fehler-bg: #fdecea; --nx-fehler-text: #c0392b;
   background: var(--nx-grund); color: var(--nx-text);
   font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   .anmeldung {
-    --nx-flaeche: #1a1a1a; --nx-grund: #0d0d0d; --nx-text: #f2f2f2; --nx-muted: #a8a8a8;
-    --nx-border: #363636; --nx-hover: #2b2b2b; --nx-accent: #fff; --nx-accent-text: #000; --nx-fehler-bg: rgba(207, 34, 46, .16); --nx-fehler-text: #ff9d95;
+    --nx-flaeche: #2a2a28; --nx-grund: #191918; --nx-text: #e6e5e2; --nx-muted: #9a9892;
+    --nx-border: #3a3a37; --nx-hover: #333330; --nx-accent: #e6e5e2; --nx-accent-text: #1f1f1e; --nx-fehler-bg: rgba(207, 34, 46, .16); --nx-fehler-text: #f28b82;
   }
 }
 .anmeldung .anmeldung-karte {
   width: min(340px, 100%); gap: 12px; padding: 32px; background: var(--nx-flaeche);
-  border: 1px solid var(--nx-border); border-radius: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); font-family: inherit;
+  border: 1px solid var(--nx-border); border-radius: 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); font-family: inherit;
 }
 .anmeldung .anmeldung-marke { color: var(--nx-muted); font-size: 14px; }
 .anmeldung .anmeldung-karte h1 { font-size: 22px; font-weight: 600; margin: 0 0 8px; color: var(--nx-text); }
 .anmeldung .anmeldung-hinweis, .anmeldung .anmeldung-klein { color: var(--nx-muted); font-size: 13px; }
 .anmeldung .anmeldung-karte label { font-size: 12px; font-weight: 400; color: var(--nx-muted); gap: 4px; }
 .anmeldung .anmeldung-karte input {
-  padding: 9px 11px; border: 1px solid var(--nx-border); border-radius: 2px; background: var(--nx-flaeche); color: var(--nx-text); font-size: 14px;
+  padding: 9px 11px; border: 1px solid var(--nx-border); border-radius: 6px; background: var(--nx-flaeche); color: var(--nx-text); font-size: 14px;
 }
 .anmeldung .anmeldung-karte input:focus-visible { outline: none; border-color: var(--nx-accent); }
-.anmeldung .anmeldung-fehler { background: var(--nx-fehler-bg); color: var(--nx-fehler-text); border-radius: 2px; padding: 8px 11px; font-size: 13px; margin: 0; }
+.anmeldung .anmeldung-fehler { background: var(--nx-fehler-bg); color: var(--nx-fehler-text); border-radius: 6px; padding: 8px 11px; font-size: 13px; margin: 0; }
 .anmeldung .knopf-primaer {
-  display: block; width: 100%; padding: 9px; margin-top: 6px; border: 1px solid var(--nx-accent); border-radius: 2px;
+  display: block; width: 100%; padding: 9px; margin-top: 6px; border: 1px solid var(--nx-accent); border-radius: 6px;
   background: var(--nx-accent); color: var(--nx-accent-text); font-size: 14px; font-weight: 500; text-align: center; text-decoration: none;
 }
 .anmeldung .knopf-primaer:hover:not(:disabled) { filter: brightness(.92); background: var(--nx-accent); }
