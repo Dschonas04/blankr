@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, herunterladen } from '../api';
 import { getState, setState, showToast, useStore } from '../store';
 import SSOEinstellungen from './SSOEinstellungen';
+import { IconKreuz } from './Icons';
 
 /**
  * Das eigene Konto und, für Administratoren, die Verwaltung der Instanz.
@@ -26,15 +27,15 @@ export default function KontoDialog() {
   ];
 
   return (
-    <div className="board-backdrop" onPointerDown={schliessen}>
-      <div className="board-dialog konto-dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Konto">
+    <div className="dialog-grund" onPointerDown={schliessen}>
+      <div className="dialog breit" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Konto">
         <header>
           <h2>Konto</h2>
-          <button type="button" className="board-close" onClick={schliessen} title="Schließen">
-            ×
+          <button type="button" className="symbolknopf" onClick={schliessen} title="Schließen" aria-label="Schließen">
+            <IconKreuz />
           </button>
         </header>
-        <div className="konto-reiter" role="tablist">
+        <div className="reiter" role="tablist">
           {reiterListe.map(([id, titel]) => (
             <button
               key={id}
@@ -48,7 +49,7 @@ export default function KontoDialog() {
             </button>
           ))}
         </div>
-        <div className="konto-inhalt">
+        <div className="dialog-inhalt">
           {reiter === 'profil' && <Profil konto={konto} />}
           {reiter === 'daten' && <MeineDaten konto={konto} />}
           {reiter === 'konten' && admin && <Konten eigeneId={konto.id} />}
@@ -104,32 +105,52 @@ function Profil({ konto }) {
 
   return (
     <>
-      <p className="konto-zeile">
-        <span>{konto.email}</span>
-        <em>{konto.rolle === 'admin' ? 'Administrator' : 'Nutzer'}</em>
-      </p>
-      <form className="konto-form" onSubmit={nameSpeichern}>
-        <label>
-          Anzeigename
-          <input value={name} maxLength={24} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <button type="submit">Speichern</button>
-      </form>
-      <form className="konto-form" onSubmit={passwortSpeichern}>
-        <label>
-          Bisheriges Passwort
-          <input type="password" autoComplete="current-password" value={alt} onChange={(e) => setAlt(e.target.value)} required />
-        </label>
-        <label>
-          Neues Passwort
-          <input type="password" autoComplete="new-password" minLength={10} value={neu} onChange={(e) => setNeu(e.target.value)} required />
-        </label>
-        <button type="submit">Passwort ändern</button>
-      </form>
-      {meldung && <p className="board-error">{meldung}</p>}
-      <button type="button" className="knopf-link" onClick={abmelden}>
-        Abmelden
-      </button>
+      <section className="abschnitt">
+        <h3>Angaben</h3>
+        <dl className="angaben">
+          <dt>E-Mail-Adresse</dt>
+          <dd>{konto.email}</dd>
+          <dt>Rolle</dt>
+          <dd>{konto.rolle === 'admin' ? 'Administrator' : 'Nutzer'}</dd>
+        </dl>
+        <form className="formular" onSubmit={nameSpeichern}>
+          <div className="feld-zeile">
+            <label className="feld">
+              Anzeigename
+              <input value={name} maxLength={24} onChange={(e) => setName(e.target.value)} />
+            </label>
+            <button type="submit" className="knopf">Speichern</button>
+          </div>
+        </form>
+      </section>
+      <section className="abschnitt">
+        <h3>Passwort</h3>
+        <form className="formular" onSubmit={passwortSpeichern}>
+          <div className="feld-reihe">
+            <label className="feld">
+              Bisheriges Passwort
+              <input type="password" autoComplete="current-password" value={alt} onChange={(e) => setAlt(e.target.value)} required />
+            </label>
+            <label className="feld">
+              Neues Passwort
+              <input type="password" autoComplete="new-password" minLength={10} value={neu} onChange={(e) => setNeu(e.target.value)} required />
+              <span className="feld-hilfe">Mindestens 10 Zeichen.</span>
+            </label>
+          </div>
+          <div className="knopfgruppe">
+            <button type="submit" className="knopf">Passwort ändern</button>
+          </div>
+        </form>
+        {meldung && <p className="fehler" role="alert">{meldung}</p>}
+      </section>
+      <section className="abschnitt">
+        <div className="abschnitt-kopf">
+          <h3>Sitzung</h3>
+          <button type="button" className="knopf" onClick={abmelden}>
+            Abmelden
+          </button>
+        </div>
+      </section>
     </>
   );
 }
@@ -151,29 +172,31 @@ function MeineDaten({ konto }) {
 
   return (
     <>
-      <section className="konto-abschnitt">
+      <section className="abschnitt">
         <h3>Daten herunterladen</h3>
-        <p>Deine Kontoangaben und alle Boards, die dir gehören, als eine JSON-Datei.</p>
-        <button type="button" onClick={() => herunterladen('/api/konto/export')}>
+        <p className="leise-text">Deine Kontoangaben und alle Boards, die dir gehören, als eine JSON-Datei.</p>
+        <button type="button" className="knopf" onClick={() => herunterladen('/api/konto/export')}>
           Herunterladen
         </button>
       </section>
-      <section className="konto-abschnitt gefahr">
+      <section className="abschnitt">
         <h3>Konto löschen</h3>
-        <p>
+        <p className="leise-text">
           Löscht das Konto {konto.email} und alle Boards, die ihm gehören. Freigabe-Links auf diese Boards werden
           ungültig.
         </p>
-        <form className="konto-form" onSubmit={loeschen}>
-          <label>
-            Passwort zur Bestätigung
-            <input type="password" autoComplete="current-password" value={passwort} onChange={(e) => setPasswort(e.target.value)} required />
-          </label>
-          <button type="submit" className="danger">
-            Konto löschen
-          </button>
+        <form className="formular" onSubmit={loeschen}>
+          <div className="feld-zeile">
+            <label className="feld">
+              Passwort zur Bestätigung
+              <input type="password" autoComplete="current-password" value={passwort} onChange={(e) => setPasswort(e.target.value)} required />
+            </label>
+            <button type="submit" className="knopf gefahr">
+              Konto löschen
+            </button>
+          </div>
         </form>
-        {fehler && <p className="board-error">{fehler}</p>}
+        {fehler && <p className="fehler" role="alert">{fehler}</p>}
       </section>
     </>
   );
@@ -183,6 +206,7 @@ function Konten({ eigeneId }) {
   const [liste, setListe] = useState([]);
   const [fehler, setFehler] = useState('');
   const [neu, setNeu] = useState({ email: '', name: '', passwort: '', rolle: 'nutzer' });
+  const [anlegenOffen, setAnlegenOffen] = useState(false);
 
   const laden = useCallback(() => {
     api('/api/admin/konten')
@@ -197,6 +221,7 @@ function Konten({ eigeneId }) {
     try {
       await api('/api/admin/konten', { methode: 'POST', daten: neu });
       setNeu({ email: '', name: '', passwort: '', rolle: 'nutzer' });
+      setAnlegenOffen(false);
       showToast('Konto angelegt. Gib das Passwort auf sicherem Weg weiter.');
       laden();
     } catch (err) {
@@ -235,58 +260,106 @@ function Konten({ eigeneId }) {
   }
 
   return (
-    <>
-      <form className="konto-neu" onSubmit={anlegen}>
-        <h3>Konto anlegen</h3>
-        <div className="konto-neu-felder">
-          <input type="email" placeholder="E-Mail-Adresse" required value={neu.email} onChange={(e) => setNeu({ ...neu, email: e.target.value })} />
-          <input placeholder="Anzeigename" maxLength={24} value={neu.name} onChange={(e) => setNeu({ ...neu, name: e.target.value })} />
-          <input type="password" autoComplete="new-password" placeholder="Anfangspasswort (min. 10)" minLength={10} required value={neu.passwort} onChange={(e) => setNeu({ ...neu, passwort: e.target.value })} />
-          <select value={neu.rolle} onChange={(e) => setNeu({ ...neu, rolle: e.target.value })} aria-label="Rolle">
-            <option value="nutzer">Nutzer</option>
-            <option value="admin">Administrator</option>
-          </select>
-          <button type="submit" className="knopf-primaer">
-            Anlegen
+    <section className="abschnitt">
+      <div className="abschnitt-kopf">
+        <h3>Konten</h3>
+        {!anlegenOffen && (
+          <button type="button" className="knopf" onClick={() => setAnlegenOffen(true)}>
+            Konto anlegen
           </button>
-        </div>
-      </form>
-      {fehler && <p className="board-error">{fehler}</p>}
-      <ul className="konto-liste">
-        {liste.map((k) => (
-          <li key={k.id} className={k.gesperrt ? 'gesperrt' : ''}>
-            <div className="konto-liste-name">
-              <strong>{k.name}</strong>
-              <span>
-                {k.email} · {k.boards} Board(s){k.gesperrt ? ' · gesperrt' : ''}
-              </span>
+        )}
+      </div>
+      {anlegenOffen && (
+        <div className="karte">
+          <form className="formular" onSubmit={anlegen}>
+            <h3>Konto anlegen</h3>
+            <div className="feld-reihe">
+              <label className="feld">
+                E-Mail-Adresse
+                <input type="email" autoComplete="off" required autoFocus value={neu.email} onChange={(e) => setNeu({ ...neu, email: e.target.value })} />
+              </label>
+              <label className="feld">
+                Anzeigename
+                <input maxLength={24} value={neu.name} onChange={(e) => setNeu({ ...neu, name: e.target.value })} />
+              </label>
+              <label className="feld">
+                Anfangspasswort
+                <input type="password" autoComplete="new-password" minLength={10} required value={neu.passwort} onChange={(e) => setNeu({ ...neu, passwort: e.target.value })} />
+                <span className="feld-hilfe">Mindestens 10 Zeichen.</span>
+              </label>
+              <label className="feld">
+                Rolle
+                <select value={neu.rolle} onChange={(e) => setNeu({ ...neu, rolle: e.target.value })}>
+                  <option value="nutzer">Nutzer</option>
+                  <option value="admin">Administrator</option>
+                </select>
+              </label>
             </div>
-            <select
-              value={k.rolle}
-              disabled={k.id === eigeneId}
-              onChange={(e) => aendern(k, { rolle: e.target.value })}
-              aria-label={`Rolle von ${k.email}`}
-            >
-              <option value="nutzer">Nutzer</option>
-              <option value="admin">Administrator</option>
-            </select>
-            {k.id !== eigeneId && (
-              <span className="board-actions">
-                <button type="button" onClick={() => aendern(k, { gesperrt: !k.gesperrt })}>
-                  {k.gesperrt ? 'Entsperren' : 'Sperren'}
-                </button>
-                <button type="button" onClick={() => passwortSetzen(k)}>
-                  Passwort
-                </button>
-                <button type="button" className="danger" onClick={() => loeschen(k)}>
-                  Löschen
-                </button>
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </>
+            <div className="knopfgruppe">
+              <button type="submit" className="knopf primaer">
+                Anlegen
+              </button>
+              <button type="button" className="knopf leise" onClick={() => setAnlegenOffen(false)}>
+                Abbrechen
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+      {fehler && <p className="fehler" role="alert">{fehler}</p>}
+      <table className="tabelle konten">
+        <thead>
+          <tr>
+            <th>Konto</th>
+            <th>Rolle</th>
+            <th>Zustand</th>
+            <th className="zahl">Boards</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {liste.map((k) => (
+            <tr key={k.id}>
+              <td>
+                <strong>{k.name}</strong>
+                <small>{k.email}</small>
+              </td>
+              <td>
+                <select
+                  className="eingabe schmal"
+                  value={k.rolle}
+                  disabled={k.id === eigeneId}
+                  onChange={(e) => aendern(k, { rolle: e.target.value })}
+                  aria-label={`Rolle von ${k.email}`}
+                >
+                  <option value="nutzer">Nutzer</option>
+                  <option value="admin">Administrator</option>
+                </select>
+              </td>
+              <td>
+                <span className={`pille ${k.gesperrt ? 'schlecht' : 'gut'}`}>{k.gesperrt ? 'gesperrt' : 'aktiv'}</span>
+              </td>
+              <td className="zahl" data-titel="Boards">{k.boards}</td>
+              <td>
+                {k.id !== eigeneId && (
+                  <span className="liste-aktionen">
+                    <button type="button" className="knopf leise klein" onClick={() => aendern(k, { gesperrt: !k.gesperrt })}>
+                      {k.gesperrt ? 'Entsperren' : 'Sperren'}
+                    </button>
+                    <button type="button" className="knopf leise klein" onClick={() => passwortSetzen(k)}>
+                      Passwort
+                    </button>
+                    <button type="button" className="knopf leise klein gefahr" onClick={() => loeschen(k)}>
+                      Löschen
+                    </button>
+                  </span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
   );
 }
 
@@ -319,8 +392,8 @@ function RechtlicheTexte() {
   }
 
   return (
-    <>
-      <div className="konto-reiter klein">
+    <section className="abschnitt">
+      <div className="umschalter">
         <button type="button" className={welcher === 'impressum' ? 'aktiv' : ''} onClick={() => setWelcher('impressum')}>
           Impressum
         </button>
@@ -328,35 +401,35 @@ function RechtlicheTexte() {
           Datenschutzerklärung
         </button>
       </div>
-      <p className="board-hint">
+      <p className="leise-text">
         {welcher === 'impressum'
           ? 'Pflichtangaben nach § 5 DDG: Name und Anschrift, Kontakt, ggf. Registergericht und USt-IdNr.'
           : eigen
             ? 'Eigener Text ist hinterlegt. Leeren und speichern stellt die Vorlage wieder her.'
             : 'Das ist die mitgelieferte Vorlage. Sie beschreibt, was Blankr verarbeitet, prüfe und ergänze sie.'}
       </p>
-      <textarea className="rechts-editor" value={text} onChange={(e) => setText(e.target.value)} rows={14} />
-      {fehler && <p className="board-error">{fehler}</p>}
-      <button type="button" className="knopf-primaer" onClick={speichern}>
+      <textarea className="eingabe rechts-editor" aria-label={welcher === 'impressum' ? 'Impressum' : 'Datenschutzerklärung'} value={text} onChange={(e) => setText(e.target.value)} rows={14} />
+      {fehler && <p className="fehler" role="alert">{fehler}</p>}
+      <button type="button" className="knopf primaer" onClick={speichern}>
         Speichern
       </button>
-    </>
+    </section>
   );
 }
 
 function Sicherung() {
   return (
-    <section className="konto-abschnitt">
+    <section className="abschnitt">
       <h3>Datensicherung</h3>
-      <p>
+      <p className="leise-text">
         Lädt das gesamte Datenverzeichnis als tar.gz herunter: Boards, Konten, rechtliche Texte. Sitzungen sind nicht
         enthalten: nach dem Einspielen meldet sich jeder neu an.
       </p>
-      <p>
+      <p className="leise-text">
         Zum Wiederherstellen den Dienst stoppen, das Archiv in das Datenverzeichnis entpacken (Volume <code>/data</code>)
         und den Dienst starten.
       </p>
-      <button type="button" className="knopf-primaer" onClick={() => herunterladen('/api/admin/sicherung')}>
+      <button type="button" className="knopf primaer" onClick={() => herunterladen('/api/admin/sicherung')}>
         Sicherung herunterladen
       </button>
     </section>

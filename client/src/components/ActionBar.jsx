@@ -60,7 +60,7 @@ export default function ActionBar() {
     setExportOpen(false);
     if (wasOpen) { setBgOpen(false); return; }
     const r = bgBtnRef.current.getBoundingClientRect();
-    setBgPos({ top: r.bottom + 8, right: window.innerWidth - r.right });
+    setBgPos({ top: r.bottom + 8, right: Math.max(8, Math.min(window.innerWidth - r.right, window.innerWidth - 288)) });
     setBgOpen(true);
   }
 
@@ -70,13 +70,13 @@ export default function ActionBar() {
     setBgOpen(false);
     if (wasOpen) { setExportOpen(false); return; }
     const r = exportBtnRef.current.getBoundingClientRect();
-    setExportPos({ top: r.bottom + 8, right: window.innerWidth - r.right });
+    setExportPos({ top: r.bottom + 8, right: Math.max(8, Math.min(window.innerWidth - r.right, window.innerWidth - 288)) });
     setExportOpen(true);
   }
 
   function handleClear() {
     const hasStrokes = getState().layers.some(l => l.strokes.length > 0);
-    if (!hasStrokes) { showToast('Canvas ist bereits leer'); return; }
+    if (!hasStrokes) { showToast('Die Fläche ist bereits leer'); return; }
     if (!window.confirm('Wirklich ALLES löschen?\n\nAlle Zeichnungen auf allen Ebenen werden entfernt. Diese Aktion kann mit Strg+Z rückgängig gemacht werden.')) return;
     pushUndo();
     setState(s => ({ layers: s.layers.map(l => ({ ...l, strokes: [] })), selectedIdxs: [] }));
@@ -246,7 +246,7 @@ export default function ActionBar() {
         </div>
         <i className="action-sep" />
         <div className="action-row">
-          <button className={`a-btn${darkMode ? ' active' : ''}`} title="Dark Mode (D)" onClick={() => setState(s => ({ darkMode: !s.darkMode }))}>
+          <button className={`a-btn${darkMode ? ' active' : ''}`} title="Dunkel (D)" onClick={() => setState(s => ({ darkMode: !s.darkMode }))}>
             <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" /></svg>
           </button>
           {angemeldet && <button className={`a-btn${collabConnected ? ' active' : ''}`} title="Boards & Zusammenarbeit" onClick={handleCollab}>
@@ -296,7 +296,7 @@ export default function ActionBar() {
           <button className="popup-action" onClick={exportPDF}>
             <span className="popup-action-icon"><IconDrucker /></span> Drucken / PDF
           </button>
-          <hr style={{border:'none',borderTop:'1px solid var(--border)',margin:'4px 0'}}/>
+          <hr className="popup-linie" />
           <button className="popup-action" onClick={() => { setExportOpen(false); exportJSON(); }}>
             <span className="popup-action-icon"><IconSpeichern /></span> Als JSON speichern
           </button>

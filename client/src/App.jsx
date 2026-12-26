@@ -37,10 +37,13 @@ export default function App() {
       .catch(() => setState({ auth: { offline: true } }));
   }, []);
 
-  /* Sync dark mode to <body> */
+  /* Dunkel schaltet man auf der Zeichenflaeche um. Vor der Anmeldung gibt es
+     den Knopf nicht, dort zaehlt zusaetzlich die Einstellung des Systems. */
+  const vorAnmeldung = !auth || linkUngueltig || (!auth.offline && !kontoId && (!freigabe || anmeldungNoetig));
   useEffect(() => {
-    document.body.dataset.theme = darkMode ? 'dark' : 'light';
-  }, [darkMode]);
+    const system = vorAnmeldung && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.body.dataset.theme = darkMode || system ? 'dark' : 'light';
+  }, [darkMode, vorAnmeldung]);
 
   /* Wer nur ansehen darf, sieht die Knoepfe nicht, die etwas aendern. */
   useEffect(() => {
@@ -103,7 +106,7 @@ export default function App() {
   }, []);
 
   if (!auth) {
-    return <div className="anmeldung"><p className="anmeldung-laedt">Blankr lädt …</p></div>;
+    return <div className="anmeldung"><p className="leise-text">Blankr lädt …</p></div>;
   }
 
   if (linkUngueltig) {
@@ -111,11 +114,11 @@ export default function App() {
       <div className="anmeldung">
         <div className="anmeldung-karte">
           <h1>Link nicht mehr gültig</h1>
-          <p className="anmeldung-hinweis">{linkUngueltig} Bitte die Person, die dir den Link gegeben hat, um einen neuen.</p>
+          <p className="leise-text">{linkUngueltig} Bitte die Person, die dir den Link gegeben hat, um einen neuen.</p>
           {kontoId ? (
-            <button type="button" className="knopf-primaer" onClick={() => { window.location.href = '/'; }}>Zu meinen Boards</button>
+            <button type="button" className="knopf primaer" onClick={() => { window.location.href = '/'; }}>Zu meinen Boards</button>
           ) : (
-            <button type="button" className="knopf-primaer" onClick={() => { window.location.href = '/'; }}>Zur Anmeldung</button>
+            <button type="button" className="knopf primaer" onClick={() => { window.location.href = '/'; }}>Zur Anmeldung</button>
           )}
         </div>
         <FussLinks fest />
@@ -124,7 +127,7 @@ export default function App() {
     );
   }
 
-  if (!auth.offline && !kontoId && (!freigabe || anmeldungNoetig)) {
+  if (vorAnmeldung) {
     return (
       <>
         <Anmeldung />
@@ -142,7 +145,7 @@ export default function App() {
           die Sitzungsleiste und die Eigenschaften schon ab 1440 px aneinander. */}
       <div className="ui-oben-links">
         <div className="ui-brand">
-          <svg className="brand-logo" viewBox="0 0 28 28" width="28" height="28">
+          <svg className="brand-logo" viewBox="0 0 28 28" width="24" height="24">
             <rect x="3" y="3" width="22" height="22" rx="6" fill="none" stroke="currentColor" strokeWidth="2.5" />
           </svg>
           <span className="brand-text">Blankr</span>

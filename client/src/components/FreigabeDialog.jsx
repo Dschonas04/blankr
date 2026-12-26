@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { freigabeLink } from '../collab';
 import { setState, showToast, useStore } from '../store';
+import { IconKreuz } from './Icons';
 
 /**
  * Freigabe eines Boards.
@@ -60,44 +61,44 @@ export default function FreigabeDialog() {
   }
 
   return (
-    <div className="board-backdrop" onPointerDown={schliessen}>
-      <div className="board-dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Board teilen">
+    <div className="dialog-grund" onPointerDown={schliessen}>
+      <div className="dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Board teilen">
         <header>
           <h2>{board ? `„${board.name}“ teilen` : 'Teilen'}</h2>
-          <button type="button" className="board-close" onClick={schliessen} title="Schließen">
-            ×
+          <button type="button" className="symbolknopf" onClick={schliessen} title="Schließen" aria-label="Schließen">
+            <IconKreuz />
           </button>
         </header>
-        {fehler && <p className="board-error">{fehler}</p>}
+        {fehler && <p className="fehler" role="alert">{fehler}</p>}
         {board &&
           ROLLEN.map(({ rolle, titel, feld, text }) => {
             const token = board[feld];
             const link = token ? freigabeLink(token) : '';
             return (
-              <section key={rolle} className="freigabe-zeile">
-                <div className="freigabe-kopf">
-                  <strong>{titel}</strong>
-                  <span>{text}</span>
+              <section key={rolle} className="abschnitt">
+                <div>
+                  <h3>{titel}</h3>
+                  <p className="leise-text">{text}</p>
                 </div>
                 {token ? (
-                  <div className="freigabe-link">
-                    <input readOnly value={link} onFocus={(e) => e.target.select()} aria-label={`Link: ${titel}`} />
-                    <button type="button" onClick={() => kopieren(link)}>
+                  <div className="freigabe-link knopfgruppe">
+                    <input className="eingabe" readOnly value={link} onFocus={(e) => e.target.select()} aria-label={`Link: ${titel}`} />
+                    <button type="button" className="knopf" onClick={() => kopieren(link)}>
                       Kopieren
                     </button>
-                    <button type="button" className="danger" disabled={busy === rolle} onClick={() => aendern(rolle, false)}>
+                    <button type="button" className="knopf gefahr" disabled={busy === rolle} onClick={() => aendern(rolle, false)}>
                       Zurückziehen
                     </button>
                   </div>
                 ) : (
-                  <button type="button" className="knopf-primaer" disabled={busy === rolle} onClick={() => aendern(rolle, true)}>
+                  <button type="button" className="knopf" disabled={busy === rolle} onClick={() => aendern(rolle, true)}>
                     Link erstellen
                   </button>
                 )}
               </section>
             );
           })}
-        <p className="board-hint">
+        <p className="leise-text">
           {gaeste
             ? 'Wer einen Link hat, kommt ohne Konto hinein. Gib ihn nur an Personen weiter, die das Board sehen sollen.'
             : 'Auf dieser Instanz braucht auch, wer einen Link hat, ein Konto.'}

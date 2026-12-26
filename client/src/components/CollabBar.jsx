@@ -116,7 +116,7 @@ export default function CollabBar() {
               }}
             >
               <input
-                className="collab-name-feld"
+                className="eingabe schmal collab-name-feld"
                 autoFocus
                 maxLength={24}
                 placeholder="Dein Name"
@@ -129,13 +129,13 @@ export default function CollabBar() {
                   }
                 }}
               />
-              <button type="submit" className="collab-name-ok">
+              <button type="submit" className="knopf klein collab-name-ok" aria-label="Namen übernehmen">
                 <IconPruefen />
               </button>
             </form>
           ) : (
             <button
-              className="collab-name-knopf"
+              className="knopf leise klein collab-name-knopf"
               title="Namen wählen"
               onClick={() => {
                 setEntwurf(eigenerName());
@@ -147,7 +147,7 @@ export default function CollabBar() {
             </button>
           )}
 
-          <button className="share-btn" onClick={linkKopieren} title={freigabe ? 'Link kopieren' : 'Board teilen'}>
+          <button className="knopf primaer klein share-btn" onClick={linkKopieren} title={freigabe ? 'Link kopieren' : 'Board teilen'}>
             {kopiert ? <IconPruefen /> : <IconKette />}
             {kopiert ? 'Kopiert' : freigabe ? 'Link kopieren' : 'Teilen'}
           </button>

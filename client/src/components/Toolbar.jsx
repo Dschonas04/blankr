@@ -57,6 +57,8 @@ export default function Toolbar() {
               key={t.id}
               className={`t-btn${tool === t.id ? ' active' : ''}`}
               data-tip={t.label}
+              aria-label={t.label}
+              aria-pressed={tool === t.id}
               onClick={() => setState({ tool: t.id })}
             >
               {t.icon}

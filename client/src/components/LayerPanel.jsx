@@ -45,7 +45,7 @@ export default function LayerPanel() {
     <aside className="panel">
       <div className="panel-head">
         <span className="panel-title">Ebenen</span>
-        <button className="panel-add" title="Neue Ebene" onClick={addLayer}>
+        <button className="symbolknopf panel-add" title="Neue Ebene" aria-label="Neue Ebene" onClick={addLayer}>
           <svg viewBox="0 0 24 24" width="16" height="16">
             <line x1="12" y1="5" x2="12" y2="19" />
             <line x1="5" y1="12" x2="19" y2="12" />
@@ -76,6 +76,7 @@ export default function LayerPanel() {
               <input
                 type="range"
                 className="l-opacity"
+                aria-label={`Deckkraft von ${layer.name}`}
                 min="0"
                 max="100"
                 value={Math.round(layer.opacity * 100)}

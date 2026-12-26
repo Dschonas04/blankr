@@ -162,7 +162,7 @@ export default function Canvas() {
       borderRadius: '3px',
       whiteSpace: 'pre-wrap',
       wordBreak: 'break-word',
-      caretColor: 'var(--accent)',
+      caretColor: 'var(--akzent)',
       pointerEvents: 'auto',
       transformOrigin: 'top left',
       textAlign: textEdit.isLabel ? 'center' : 'left',

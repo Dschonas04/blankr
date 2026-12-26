@@ -55,10 +55,9 @@ export default function PropertiesBar() {
             />
           ))}
           <label className="custom-color" title="Eigene Farbe">
-            <input type="color" value={color} onChange={(e) => setColor(e.target.value)} />
-            <svg viewBox="0 0 24 24" width="16" height="16">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20" fill="none" />
+            <input type="color" aria-label="Eigene Farbe" value={color} onChange={(e) => setColor(e.target.value)} />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v16M4 12h16" />
             </svg>
           </label>
         </div>
@@ -69,10 +68,12 @@ export default function PropertiesBar() {
       <div className="prop-gruppe">
         <span className="prop-titel">Stärke</span>
         <div className="prop-regler">
-          <span
-            className="prop-dot"
-            style={{ width: Math.max(4, lineWidth), height: Math.max(4, lineWidth) }}
-          />
+          <span className="prop-punkt">
+            <span
+              className="prop-dot"
+              style={{ width: Math.max(4, lineWidth), height: Math.max(4, lineWidth) }}
+            />
+          </span>
           <input
             type="range"
             className="prop-slider"
@@ -110,7 +111,7 @@ export default function PropertiesBar() {
           Schalter mit Wort da und nicht als Quadrat, das man ausprobieren
           muss. */}
       <button
-        className={`prop-schalter${filled ? ' an' : ''}`}
+        className={`knopf klein prop-schalter${filled ? ' an' : ''}`}
         title="Formen gefüllt zeichnen"
         aria-pressed={filled}
         onClick={() => setState({ filled: !filled })}

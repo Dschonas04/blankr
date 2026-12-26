@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { setState, showToast, useStore } from '../store';
 import * as collab from '../collab';
+import { IconKreuz } from './Icons';
 
 /**
  * Board-Verwaltung. Boards liegen auf dem Server und ueberleben dort
@@ -87,36 +88,41 @@ export default function BoardPicker() {
   };
 
   return (
-    <div className="board-backdrop" onPointerDown={close}>
-      <div className="board-dialog" onPointerDown={(e) => e.stopPropagation()}>
+    <div className="dialog-grund" onPointerDown={close}>
+      <div className="dialog" onPointerDown={(e) => e.stopPropagation()} role="dialog" aria-label="Boards">
         <header>
           <h2>Boards</h2>
-          <button type="button" className="board-close" onClick={close} title="Schließen">
-            ×
+          <button type="button" className="symbolknopf" onClick={close} title="Schließen" aria-label="Schließen">
+            <IconKreuz />
           </button>
         </header>
 
-        <form className="board-create" onSubmit={create}>
+        <form className="feld-zeile" onSubmit={create}>
           <input
             type="text"
+            className="eingabe"
+            aria-label="Name des neuen Boards"
             placeholder="Name des neuen Boards"
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={80}
           />
-          <button type="submit" disabled={busy || !name.trim()}>
+          <button type="submit" className="knopf primaer" disabled={busy || !name.trim()}>
             Anlegen
           </button>
         </form>
 
-        {error && <p className="board-error">{error}</p>}
+        {error && <p className="fehler" role="alert">{error}</p>}
 
-        <ul className="board-list">
+        {!boards.length && !error && <p className="leer">Noch keine Boards. Lege oben eines an.</p>}
+
+        {boards.length > 0 && <ul className="liste">
           {boards.map((board) => (
-            <li key={board.id} className={board.id === currentBoard ? 'current' : ''}>
+            <li key={board.id} className={board.id === currentBoard ? 'aktuell' : ''}>
               {renaming === board.id ? (
                 <input
-                  className="board-rename"
+                  className="eingabe"
+                  aria-label="Neuer Name"
                   autoFocus
                   defaultValue={board.name}
                   onBlur={(e) => rename(board, e.target.value)}
@@ -126,35 +132,32 @@ export default function BoardPicker() {
                   }}
                 />
               ) : (
-                <button type="button" className="board-open" onClick={() => openBoard(board)}>
-                  <span className="board-name">{board.name}</span>
-                  <span className="board-meta">
-                    {board.online > 0 && <em className="board-online">{board.online} online</em>}
-                    {new Date(board.updatedAt).toLocaleString('de-DE', {
+                <button type="button" className="liste-oeffnen" onClick={() => openBoard(board)}>
+                  <strong>{board.name}</strong>
+                  <span className="liste-angaben">
+                    <span>{new Date(board.updatedAt).toLocaleString('de-DE', {
                       day: '2-digit',
                       month: '2-digit',
                       hour: '2-digit',
                       minute: '2-digit',
-                    })}
+                    })}</span>
+                    {board.online > 0 && <em className="pille gut">{board.online} online</em>}
                   </span>
                 </button>
               )}
-              <span className="board-actions">
-                <button type="button" onClick={() => setRenaming(board.id)} title="Umbenennen">
+              <span className="liste-aktionen">
+                <button type="button" className="knopf leise klein" onClick={() => setRenaming(board.id)} title="Umbenennen">
                   Umbenennen
                 </button>
-                <button type="button" className="danger" onClick={() => remove(board)} title="Löschen">
+                <button type="button" className="knopf leise klein gefahr" onClick={() => remove(board)} title="Löschen">
                   Löschen
                 </button>
               </span>
             </li>
           ))}
-          {!boards.length && !error && (
-            <li className="board-empty">Noch keine Boards. Lege oben eines an.</li>
-          )}
-        </ul>
+        </ul>}
 
-        <p className="board-hint">
+        <p className="leise-text">
           Boards werden auf dem Server gespeichert und überstehen einen Neustart. Ohne
           geöffnetes Board arbeitest du lokal, dieser Stand liegt nur in diesem Browser.
         </p>

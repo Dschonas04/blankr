@@ -40,7 +40,7 @@ export default function ChatPanel() {
       <div className="chat-header">
         <span>Chat</span>
         <button
-          className="chat-close"
+          className="symbolknopf"
           title="Chat schließen"
           aria-label="Chat schließen"
           onClick={() => setState({ chatOpen: false })}
@@ -56,7 +56,7 @@ export default function ChatPanel() {
         )}
         {messages.map(m => (
           <div key={m.id} className={`chat-msg${m.own ? ' own' : ''}`}>
-            <span className="chat-name" style={{ color: m.color }}>{m.name}</span>
+            <span className="chat-name" style={{ '--zeichen': m.color || 'var(--akzent)' }}>{m.name}</span>
             <span className="chat-text">{m.text}</span>
           </div>
         ))}
@@ -64,12 +64,14 @@ export default function ChatPanel() {
       <form className="chat-input" onSubmit={handleSend}>
         <input
           type="text"
-          placeholder={connected ? 'Nachricht...' : 'Nicht verbunden'}
+          className="eingabe"
+          aria-label="Nachricht"
+          placeholder={connected ? 'Nachricht …' : 'Nicht verbunden'}
           value={text}
           onChange={e => setText(e.target.value)}
           disabled={!connected}
         />
-        <button type="submit" title="Senden" aria-label="Senden" disabled={!connected || !text.trim()}>
+        <button type="submit" className="knopf" title="Senden" aria-label="Senden" disabled={!connected || !text.trim()}>
           <IconSenden />
         </button>
       </form>

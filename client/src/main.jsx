@@ -10,6 +10,7 @@ try {
 
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import './grundlage.css';
 import './App.css';
 import { getDoc, getState, SITE } from './store';
 
